@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AI 落地政策与市场机会（分享版）</title>
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#f0ede6; --ink:#1a2332; --muted:#5b6575; --line:#e2ddd2;
+  --navy:#14243e; --navy2:#1e3a5f; --red:#b42318; --teal:#0f766e; --amber:#b45309; --gold:#fef3c7;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f141c; --surface:#171f2c; --surface2:#1e293b; --ink:#e8edf3; --muted:#9aa8bc; --line:#2a3648; --navy:#0b1220; --navy2:#16233a; --gold:#3a2f0a; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Songti SC",serif,system-ui; line-height:1.7}
+a{color:var(--teal)}
+button,[role="button"]{min-height:36px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{background:var(--navy);color:#fff;margin:0 -20px;padding:36px 20px 28px;border-bottom:4px solid var(--red)}
+.hero-inner{max-width:1080px;margin:0 auto}
+.kicker{font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fca5a5;font-weight:700}
+.hero h1{font-size:34px;line-height:1.2;margin:10px 0 12px;font-weight:900}
+.hero p{font-family:system-ui,sans-serif;color:#cbd5e1;max-width:720px;margin:0;font-size:16px}
+.meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;font-family:system-ui,sans-serif;font-size:13px}
+.meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 10px;border-radius:999px}
+.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:22px;display:flex;flex-wrap:wrap;font-family:system-ui,sans-serif}
+.nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;display:inline-block}
+.nav a:hover{color:var(--red)}
+h2{font-size:24px;margin:36px 0 6px;line-height:1.3}
+h2 small{display:block;font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);font-weight:500;margin-top:4px}
+h3{font-size:18px;margin:0 0 6px}
+p,li{font-size:15.5px}
+.muted{color:var(--muted);font-family:system-ui,sans-serif;font-size:14px}
+.callout{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--red);padding:18px 20px;border-radius:0 var(--radius) var(--radius) 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat b{font-size:30px;display:block;line-height:1;color:var(--navy2);font-family:system-ui,sans-serif}
+@media(prefers-color-scheme:dark){.stat b{color:#93c5fd}}
+.stat span{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card p{margin:6px 0 0;color:var(--muted);font-family:system-ui,sans-serif;font-size:14px;line-height:1.6}
+.tag{display:inline-block;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:#fee2e2;color:#991b1b;margin-bottom:8px}
+.tag.teal{background:#ccfbf1;color:#115e59}.tag.amber{background:var(--gold);color:#92400e}
+.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:22px;display:grid;gap:18px}
+.tl{position:relative}.tl::before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
+.tl time{font-family:system-ui,sans-serif;font-weight:800;font-size:13px;color:var(--red)}
+.tl h3{margin:2px 0}.tl p{margin:0;color:var(--muted);font-family:system-ui,sans-serif;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-family:system-ui,sans-serif;font-size:14px}
+th{text-align:left;background:var(--surface2);padding:12px 14px;font-size:13px}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+.stars{color:var(--amber);white-space:nowrap;letter-spacing:1px}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 46px;position:relative;font-family:system-ui,sans-serif;font-size:14.5px}
+.checklist li::before{content:"✓";position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.checklist b{display:block;font-size:15px}
+.sources{font-family:system-ui,sans-serif;font-size:13.5px}
+.sources li{margin:6px 0;word-break:break-all}
+.footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-family:system-ui,sans-serif;font-size:13px;color:var(--muted)}
+
+.date-badge{display:inline-block;font-family:system-ui,sans-serif;font-size:12px;font-weight:800;color:var(--red);background:#fee2e2;border-radius:999px;padding:3px 8px;margin:0 6px 8px 0}
+@media(prefers-color-scheme:dark){.date-badge{background:#450a0a;color:#fca5a5}}
+.latest-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:var(--radius);padding:18px}
+.latest-card p{margin:6px 0 10px;color:var(--muted);font-family:system-ui,sans-serif;font-size:14px;line-height:1.6}
+.latest-card a{font-family:system-ui,sans-serif;font-size:14px;font-weight:700;text-decoration:none}
+.latest-date{font-family:system-ui,sans-serif;font-size:13px;font-weight:800;color:var(--red);letter-spacing:.02em}
+@media(max-width:760px){
+  .nav{white-space:normal;display:flex;flex-wrap:wrap}
+  .hero h1{font-size:28px}.stats{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}
+  table,thead,tbody,tr,th,td{display:block} thead{display:none} tr{border-top:1px solid var(--line);padding:8px 0} td{border:none;padding:6px 14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 概览结论 + 逐条解读 */
+.verdict{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:14px}
+.verdict .v-kicker{font-family:system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:.1em;color:#fca5a5}
+.verdict h3{font-size:24px;line-height:1.35;margin:8px 0 10px}
+.verdict p{font-family:system-ui,sans-serif;color:#cbd5e1;font-size:15px;margin:0;max-width:860px}
+.concl{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.concl .num{font-family:system-ui,sans-serif;font-weight:900;font-size:13px;color:var(--red);letter-spacing:.08em}
+.concl h3{margin:6px 0 8px;font-size:17px;line-height:1.45}
+.concl .evidence{font-family:system-ui,sans-serif;font-size:13.5px;color:var(--muted);line-height:1.65;margin:0}
+.concl .evidence b{color:var(--ink)}
+.concl .sowhat{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-family:system-ui,sans-serif;font-size:14px;line-height:1.65}
+.concl .sowhat b{color:var(--teal)}
+.deadlines{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.deadline{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.55}
+.deadline .d{flex:none;font-weight:900;color:var(--red);background:#fee2e2;border-radius:8px;padding:4px 8px;font-size:13px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.deadline .d{background:#450a0a;color:#fca5a5}}
+.readguide{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.readguide div{background:var(--surface2);border-radius:12px;padding:12px 14px;font-family:system-ui,sans-serif;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.readguide b{color:var(--ink);display:block;font-size:14px;margin-bottom:2px}
+.legend{font-family:system-ui,sans-serif;font-size:13.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;line-height:1.65}
+.legend b{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px;font-family:system-ui,sans-serif}
+.filters .f-label{font-size:13px;font-weight:800;color:var(--muted);margin-right:2px}
+.filters button{font-family:system-ui,sans-serif;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filters .f-count{font-size:13px;color:var(--muted)}
+.interp{background:var(--surface2);border-radius:10px;padding:12px 14px;margin-top:12px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.7}
+.interp .i-label{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.08em;color:#fff;background:var(--teal);border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:1px}
+.latest-card .interp{font-size:13.5px}
+.extract-label{display:inline-block;font-family:system-ui,sans-serif;font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--navy2);background:var(--gold);border-radius:6px;padding:2px 8px;margin:4px 0 2px}
+@media(prefers-color-scheme:dark){.extract-label{color:#fcd34d}}
+.policy-item.is-hidden{display:none!important}
+@media(max-width:760px){.deadlines,.readguide{grid-template-columns:1fr}.verdict h3{font-size:20px}}
+.concl .refs{margin-top:10px;font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);line-height:1.9}
+.concl .refs a{font-weight:700;text-decoration:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">政策研判 · 分享版 · 2026 年 12 月整理</div>
+    <h1>AI 落地政策与市场机会</h1>
+    <p>先看结论，再看证据：这一页先给出对整个 AI 市场机会的概览判断，然后逐条提取国家与地方政策消息，每条都配政策解读——信号是什么、钱和入口在哪里、对企业与服务商意味着什么。</p>
+    <div class="meta"><span>更新于 2026 年 12 月 30 日</span><span>最新：上海「模塑申城」2.0 · 12 月 29 日发布</span><span>覆盖：14 条国家政策 + 17 条地方落地</span><span>视角：企业 / 服务商 / 创业者</span></div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="目录">
+  <a href="#overview">概览结论</a><a href="#latest">最新动态</a><a href="#chain">国家政策</a><a href="#local">地方落地</a><a href="#zhifu">专题：智赋万企</a><a href="#opportunity">机会评级</a><a href="#action">行动清单</a><a href="#sources">信息来源</a>
+</nav>
+
+
+<section id="overview">
+  <h2>概览结论：先看懂整个市场，再看消息 <small>以下判断全部来自本页收录的政策文件，依据在每条结论下注明，可跳到对应消息核对原文</small></h2>
+
+  <div class="verdict">
+    <div class="v-kicker">总判断</div>
+    <h3>这是「卖铲子」的窗口，不是等补贴的窗口</h3>
+    <p>中央文件基本不直接发钱，它的实质是定指标、定清单、定标准，逼各地把企业的 AI 需求和服务商的供给对接起来；真正的钱在地方的券、奖补和项目里，真正的订单在场景清单、服务机构入库和标杆案例里。2027—2028 年是各地要交数的时间，谁先进名单、先进案例、能帮地方把指标做实，谁先拿到渠道。</p>
+  </div>
+
+  <div class="grid3" style="margin-top:14px">
+    <article class="concl"><div class="num">结论 01 · 阶段</div><h3>政策已从「定方向」进入「报数落地」</h3><p class="evidence"><b>依据：</b>国务院定 2027 年智能体普及率超 70%；「智赋万企」定 1000 场对接、服务 2 万家企业、1000 个工业智能体；上海定 2028 年重点领域智能体普及率 85%；广东定 2027 年底规上工业企业数字化转型全覆盖、2028 年底 AI 应用全覆盖。</p><p class="sowhat"><b>意味着：</b>地方有完成指标的压力。服务商的谈判筹码不是「我有模型」，而是「我能帮你把覆盖数、智能体数和案例数做实」。</p><p class="refs">对应消息：<a href="#chain-state-council">国务院「人工智能+」 ↓</a> · <a href="#zhifu">智赋万企专题 ↓</a> · <a href="#local-shanghai-mosu">上海模塑申城 2.0 ↓</a> · <a href="#local-guangdong-trad">广东传统制造业意见 ↓</a></p></article>
+    <article class="concl"><div class="num">结论 02 · 资金</div><h3>钱在地方，而且已经开始兑付</h3><p class="evidence"><b>依据：</b>南京词元券模型调用补贴最高 500 万元、正在登记兑付；深圳模型券已进入拟资助公示；重庆发算力券、词元券；广东制造业赋能奖补单项目最高 1500 万元（对象是做转型的制造企业）。</p><p class="sowhat"><b>意味着：</b>先分清补贴发给谁。发给企业的钱会变成采购意愿，发给服务商的钱多藏在项目与奖补里；方案要按「能验收、能申报」的口径设计。</p><p class="refs">对应消息：<a href="#local-nanjing">南京词元券 ↓</a> · <a href="#local-shenzhen-model">深圳模型券公示 ↓</a> · <a href="#local-chongqing">重庆奖补与券 ↓</a> · <a href="#local-guangdong-yuezhi">广东粤智赋万企行 ↓</a></p></article>
+    <article class="concl"><div class="num">结论 03 · 入口</div><h3>需求被清单化，不进清单就没有资格</h3><p class="evidence"><b>依据：</b>北京第七批 13 个智慧城市场景揭榜、深圳 35 个政务场景清单、广州每年发布场景需求/能力/示范三张清单、北京征集中小企业服务机构滚动入库、江苏按五类征集 AI 应用服务商。</p><p class="sowhat"><b>意味着：</b>获客入口从「找客户」变成「进清单」。案例、人员、合规说明、收费标准要做成可复用的材料包，随时能申报。</p><p class="refs">对应消息：<a href="#local-beijing-jiebang">北京场景揭榜 ↓</a> · <a href="#local-shenzhen-gov">深圳政务场景清单 ↓</a> · <a href="#local-guangzhou">广州条例三张清单 ↓</a> · <a href="#local-beijing-service-org">北京服务机构征集 ↓</a> · <a href="#local-jiangsu">江苏服务商征集 ↓</a></p></article>
+    <article class="concl"><div class="num">结论 04 · 供给</div><h3>供给被标准化，小团队被正式扶持</h3><p class="evidence"><b>依据：</b>「小快轻准」成为官方产品定义；北京服务套餐要求周期不超过 3 个月；FDE（前线部署工程师）驻企模式写进部委文件；上海、昆明扶持 OPC（一人公司），昆明推 5 万元以下小额直采和首购首用。</p><p class="sowhat"><b>意味着：</b>适合卖标准产品加驻企交付，不适合卖大而全的平台和纯定制外包。小切口、短周期、可复制，恰好是小团队的主场。</p><p class="refs">对应消息：<a href="#zhifu">智赋万企专题 ↓</a> · <a href="#local-beijing-package">北京服务套餐征集 ↓</a> · <a href="#local-shanghai-opc">上海 OPC 生态 ↓</a> · <a href="#local-kunming-opc">昆明 OPC 措施 ↓</a></p></article>
+    <article class="concl"><div class="num">结论 05 · 门槛</div><h3>数据与合规既是门槛，也是生意</h3><p class="evidence"><b>依据：</b>《人工智能法（草案）》建立分级分类治理；北京公开征集高质量数据集建设单位；黑龙江给数据标注工位发补贴；广州条例明确生成合成内容标识义务。</p><p class="sowhat"><b>意味着：</b>方案里必须写清数据来源、清洗标注和安全合规；做不好会被挡在清单外，做得好本身就是可收费的服务。</p><p class="refs">对应消息：<a href="#chain-ai-law">人工智能法（草案） ↓</a> · <a href="#local-beijing-dataset">北京数据集征集 ↓</a> · <a href="#local-heilongjiang">黑龙江数据产业 ↓</a> · <a href="#local-guangzhou">广州条例 ↓</a></p></article>
+    <article class="concl"><div class="num">结论 06 · 抓手</div><h3>智能体是共同抓手，但必须可验收</h3><p class="evidence"><b>依据：</b>多份文件共同盯住 1000 个工业智能体；上海建智能体开发平台、应用商店和技能市场；工业互联网平台的评价导向转向「聚数据、用模型、出智能体」和可量化的应用成效。</p><p class="sowhat"><b>意味着：</b>把每个产品做成可登记、可验收的智能体：有感知—决策—执行闭环、可审计、有量化收益，否则只是演示，进不了指标。</p><p class="refs">对应消息：<a href="#chain-ai-manufacturing">人工智能+制造意见 ↓</a> · <a href="#local-shanghai-mosu">上海模塑申城 2.0 ↓</a> · <a href="#chain-platform">工业互联网平台培育 ↓</a></p></article>
+  </div>
+
+  <h3 style="margin-top:26px">机会地图（一眼版）</h3>
+  <div style="overflow-x:auto;margin-top:10px">
+  <table>
+    <thead><tr><th style="width:24%">机会方向</th><th style="width:14%">确定性</th><th style="width:31%">钱从哪里来</th><th>进入方式</th></tr></thead>
+    <tbody>
+      <tr><td><strong>FDE / 驻企交付</strong></td><td><span class="stars">★★★★★</span></td><td>企业项目费 + 地方对接活动</td><td>进服务商资源库，参与诊断与对接专场</td></tr>
+      <tr><td><strong>垂直行业智能体</strong></td><td><span class="stars">★★★★★</span></td><td>企业采购 + 地方奖补/评选</td><td>做成可复制产品，登记为可验收智能体</td></tr>
+      <tr><td><strong>数据治理 / 企业知识库</strong></td><td><span class="stars">★★★★☆</span></td><td>企业服务费 + 数据集建设项目</td><td>对接数据集清单，把合规做成差异点</td></tr>
+      <tr><td><strong>AI 培训与陪跑</strong></td><td><span class="stars">★★★☆☆</span></td><td>培训费（免费课由政府与平台做）</td><td>做「诊断 + 培训 + 轻定制」的入口产品</td></tr>
+      <tr><td><strong>开源商业化 / 小团队起步</strong></td><td><span class="stars">★★★☆☆</span></td><td>首购首用、小额直采、OPC 补贴</td><td>先验证，再沉淀为标准产品</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="margin-top:8px">评级理由与冷静面见下方<a href="#opportunity">「市场机会评级」</a>；动手顺序见<a href="#action">「行动清单」</a>。</p>
+
+  <h3 style="margin-top:26px">近期窗口：有截止日的先看</h3>
+  <div class="deadlines">
+    <div class="deadline"><span class="d">2027-01-01</span><span>《广州市人工智能发展促进条例》施行，广州三张清单与首用机制开始运转</span></div>
+    <div class="deadline"><span class="d">2027-01-06</span><span>北京制造业数字化转型服务套餐申报截止（人工智能类须明确词元收费标准）</span></div>
+    <div class="deadline"><span class="d">2027-01-08</span><span>北京中小企业服务机构征集本批次截止（入库有效期三年，滚动征集）</span></div>
+    <div class="deadline"><span class="d">2027-01-10</span><span>南京词元券（第一批）兑付登记截止，模型调用补贴最高 500 万元</span></div>
+    <div class="deadline"><span class="d">2027-01-15</span><span>北京智慧城市场景创新需求清单（第七批）揭榜截止 17:00，共 13 个场景</span></div>
+    <div class="deadline"><span class="d">2027-01-31</span><span>北京第四批人工智能高质量数据集建设单位申报截止</span></div>
+  </div>
+  <p class="muted" style="margin-top:8px">注意申报主体资格各异：多项限属地注册主体，外地团队先核联合体资格，或对照本地同类清单提前备材料。另：北京 OPC 成长社区征集截止 2027 年 4 月 30 日。</p>
+
+  <div class="readguide" aria-label="阅读指南">
+    <div><b>只看 5 分钟</b>读本节六条结论 + 下方「最新动态」，就能把握方向和最新变化。</div>
+    <div><b>企业老板看</b>结论 01、02、05，再查所在城市的地方落地条目，确认补贴与场景入口。</div>
+    <div><b>服务商 / 创业者看</b>结论 03、04、06 + 机会评级 + 行动清单，逐条核对进清单的条件。</div>
+  </div>
+</section>
+
+<section id="latest">
+  <h2>最新动态 <small>按发布时间倒序 · 更新于 2026 年 12 月 30 日 · 每条先提取消息，再给解读，详情在下方对应条目</small></h2>
+  <div class="grid2" style="margin-top:14px">
+    <article class="latest-card"><div class="latest-date">2026 年 12 月 29 日发布 · 上海</div><h3>上海「模塑申城」2.0 实施方案</h3><p>沪府办发〔2026〕31 号，16 项重点任务；到 2028 年重点领域智能体应用普及率 85%、人工智能产业规模超 8500 亿元，含词元工厂、算力/模型/语料券与 FDE 培训。</p><a href="#local-shanghai-mosu">查看详情 ↓</a><div class="interp"><span class="i-label">解读</span>上海把智能体普及率（85%）、词元工厂、算力/模型/语料券和 FDE 培训写进同一份方案，是「指标 + 补贴 + 人才」打包推进的样本。服务商在上海的入口是进技能市场、接 FDE 培训与场景项目，企业则先算券能抵多少模型与算力成本。</div></article>
+    <article class="latest-card"><div class="latest-date">2026 年 12 月 28 日 · 全国</div><h3>《人工智能法（草案）》提请初次审议</h3><p>提请全国人大常委会初次审议，共 6 章 81 条，建立分级分类治理机制，对关键人工智能作出特别规定；尚在初审阶段，未表决通过。</p><a href="#chain-ai-law">查看详情 ↓</a><div class="interp"><span class="i-label">解读</span>AI 立法进入审议程序，方向是分级分类治理加关键 AI 特别规定。短期不改变申报条件，但合规能力会逐步变成进清单、接政企项目的硬门槛，方案里提前写清安全义务与责任边界。</div></article>
+    <article class="latest-card"><div class="latest-date">2026 年 12 月 28 日发布 · 辽宁</div><h3>辽宁「人工智能+」信息通信业实施方案（2026—2028）</h3><p>四大方面 11 项重点任务，沈阳、大连「双核」算力布局；到 2028 年城域算力 1 毫秒时延圈覆盖率不低于 75%。</p><a href="#local-liaoning">查看详情 ↓</a><div class="interp"><span class="i-label">解读</span>地方开始按行业拆方案：辽宁盯信息通信与算力布局。信号是「人工智能+」不再是一份总文件，而是逐个行业出实施方案，服务商应按自己所在的行业赛道盯对应条线。</div></article>
+    <article class="latest-card"><div class="latest-date">2026 年 12 月 28 日登记开启 · 南京</div><h3>南京 2026—2027 年词元券（第一批）兑付登记</h3><p>登记至 2027 年 1 月 10 日；模型调用补贴按实际支付费用不超过 50%、最高 500 万元，智算租赁补贴最高 500 万元。</p><a href="#local-nanjing">查看详情 ↓</a><div class="interp"><span class="i-label">解读</span>词元券从发文走到兑付登记，补贴按实际支付费用比例兑现。企业要先确认费用期间、模型备案与单类申领等条件；服务商帮客户把调用成本做成可核验台账，本身就是切入点。</div></article>
+  </div>
+</section>
+
+
+<section id="chain">
+  <h2>国家政策：消息提取与政策解读 <small>按发布时间倒序，最新在前 · 国务院定方向 → 部委定技术路线 → 中小企业做规模化普及</small></h2>
+  <div class="legend"><b>怎么读每一条：</b>「消息提取」是文件说了什么——事实、数字、期限与原文链接；<span style="color:var(--teal);font-weight:800">「解读」</span>是它意味着什么——信号、谁受益、机会与风险。下方筛选同时作用于国家政策与地方落地两节。</div>
+  <div class="filters" role="group" aria-label="按主题筛选政策条目">
+    <span class="f-label">按主题筛选</span>
+    <button type="button" data-filter="all" aria-pressed="true">全部</button>
+    <button type="button" data-filter="direction" aria-pressed="false">定方向</button>
+    <button type="button" data-filter="money" aria-pressed="false">给钱兑付</button>
+    <button type="button" data-filter="entry" aria-pressed="false">入口与清单</button>
+    <button type="button" data-filter="rule" aria-pressed="false">规则与标准</button>
+    <button type="button" data-filter="data" aria-pressed="false">数据与基建</button>
+    <span class="f-count" id="filter-count" aria-live="polite"></span>
+  </div>
+  <div class="timeline" style="margin-top:16px">
+    <div class="tl policy-item" data-tags="rule" id="chain-ai-law"><time>2026 年 12 月 28 日</time><h3>《中华人民共和国人工智能法（草案）》提请全国人大常委会会议初次审议</h3><span class="extract-label">消息提取</span><p>草案提请十四届全国人大常委会第二十六次会议初次审议，共 6 章 81 条，是我国人工智能领域基础性、综合性立法；明确国家建立人工智能协调机制，构建覆盖人工智能全生命周期的安全风险防治体系；促进人工智能发展，加强全链条创新能力建设和全要素生态培育；加强治理，建立分级分类治理机制和科学有效、动态适应的监管体系，对关键人工智能治理作出特别规定；为各行业应用发展预留制度空间；明确不履行安全义务等行为的法律责任。尚在初次审议阶段、未表决通过。<br><a href="https://www.news.cn/20261228/f895464153e04f6c82c9b9446caace8a/c.html" target="_blank" rel="noopener">来源链接（新华网）</a></p><div class="interp"><span class="i-label">政策解读</span>立法信号大于短期影响：分级分类治理意味着不同风险等级的 AI 面对不同监管强度，关键 AI 有特别规定。对服务商，这是把合规做成产品卖点的起点；对企业，选型时要问清供应商的安全义务如何落到合同里。草案未通过，具体义务以最终文本为准，不要按草案承诺客户。</div></div>
+    <div class="tl policy-item" data-tags="data"><time>2026 年 12 月 25 日召开 · 12 月 26 日发布</time><h3>2027 年全国数据工作会议在京召开</h3><span class="extract-label">消息提取</span><p>国家发展改革委官网发布。2027 年定为「数智驱动 数据要素价值释放提升年」，部署 9 个方面工作；与 AI 落地直接相关的是：深化数据要素赋能人工智能创新发展，大力推进行业高质量数据集建设、扎实推进数据标注先行先试、深入推进全国一体化算力网建设；深化全国一体化数据市场建设，围绕数据基础制度抓好法治建设、细化落地、适应人工智能发展等重点任务，组织制定《国家数据基础设施建设行动计划》，继续深入实施可信数据空间发展行动计划；持续抓好高质量数据集建设、加快培育全国一体化数据市场。<br><a href="https://www.ndrc.gov.cn/fzggw/wld/llh/zyhd/202612/t20261226_1410826.html" target="_blank" rel="noopener">官方原文（国家发展和改革委员会）</a></p><div class="interp"><span class="i-label">政策解读</span>数据被定为 2027 年的主线：高质量数据集、数据标注、算力网和可信数据空间一起推进。信号是模型竞争之外，数据供给被当作基础设施来建。数据治理、标注与知识沉淀类服务的需求会从「项目制」变成「清单制」，值得提前对接行业数据集方向。</div></div>
+    <div class="tl policy-item" data-tags="direction data entry"><time>2026 年 12 月 25—26 日</time><h3>全国工业和信息化工作会议部署 2027 年任务</h3><span class="extract-label">消息提取</span><p>会议在京召开，工业和信息化部官方发布。2027 年十个方面重点工作中三处部署「人工智能+」：实施「人工智能+三品」专项行动、推动人工智能终端消费应用；推进「人工智能+制造」行动，打造高质量数据集和工业可信数据空间，实施新一代智能制造工程、加强智能工厂梯度培育、完善制造业数智化转型服务体系，实施工业互联网创新发展工程、培育发展智能体互联网；制定「人工智能+平台经济健康发展」政策措施。另：开展人形机器人与具身智能等未来产业创新任务揭榜挂帅；增强中小企业发展动力与活力，制定实施「十五五」时期中小企业发展专项资金接续政策，启动首批专精特新赋能中心建设。<br><a href="https://wap.miit.gov.cn/xwfb/bldhd/art/2026/art_1743ee71b5ad410f94f4322bb7f7f4eb.html" target="_blank" rel="noopener">官方原文（工业和信息化部）</a></p><div class="interp"><span class="i-label">政策解读</span>这是 2027 年工信条线的任务清单：「人工智能+制造」、智能工厂梯度培育、智能体互联网、中小企业专项资金接续政策都在内。读法是看明年地方工信部门的考核项——凡是这里点名的，地方都会出配套征集和评选，服务商按这张单子排自己的申报日历。</div></div>
+    <div class="tl policy-item" data-tags="data entry"><time>2026 年 12 月 9 日印发 · 12 月 23 日在国家发改委官网发布</time><h3>国家发展改革委、国家数据局《关于开展数据赋能服务业扩能提质行动的通知》（发改数据〔2026〕1801 号）</h3><span class="extract-label">消息提取</span><p>推动生产性与生活性服务业数智化升级：培育数字化转型服务商、分类分级壮大工业互联网平台体系；加强服务业重点领域高质量数据集建设，培育数据标注产业；构建服务业场景机会开放清单，打造数智化应用场景，培育合同数智服务新业态；依托国家人工智能应用中试基地推进智慧物流、医疗健康等场景。<br><a href="http://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261223_1410783.html" target="_blank" rel="noopener">官方原文（国家发展和改革委员会）</a></p><div class="interp"><span class="i-label">政策解读</span>服务业也被纳入数智化：场景机会开放清单、合同数智服务新业态、数字化转型服务商培育。机会不在制造业之外的空白地带，而在清单开放的场景里；做合同、单据、财税等生产性服务的团队，这是直接相关的入口文件。</div></div>
+    <div class="tl policy-item" data-tags="money entry"><time>2026 年 12 月 22 日发布</time><h3>八部门《关于完善民营企业参与国家重大项目建设长效机制的实施方案》（发改投资〔2026〕1766 号）</h3><span class="extract-label">消息提取</span><p>经国务院同意，国家发展改革委、科技部、工业和信息化部等 8 部门联合印发。支持民营企业主动谋划发起人工智能、集成电路、具身智能等 9 个领域重大项目，符合条件的可按程序列为国家重大项目并给予同等政策支持；支持建设行业共性技术平台、中试验证平台、人工智能应用中试基地，强化场景开放；项目申报、招标投标、资质许可、要素保障、政府资金安排等方面严禁设置歧视条款，主管部门应明确申报渠道。<br><a href="http://www.ndrc.gov.cn/xxgk/jd/jd/202612/t20261221_1410728.html" target="_blank" rel="noopener">官方原文（国家发展和改革委员会）</a></p><div class="interp"><span class="i-label">政策解读</span>民营企业被明确允许发起 AI 等 9 个领域重大项目并同等享受政策支持，且申报、招标、资金安排严禁歧视条款。信号是重大项目与中试基地的大门对民营主体打开；有能力牵头或参与共性技术平台、应用中试基地的团队，应盯申报渠道的明确化。</div></div>
+    <div class="tl policy-item" data-tags="rule"><time>2026 年 12 月 10 日成文 · 12 月 18 日发布</time><h3>工业和信息化部等九部门关于印发《国家人形机器人产业标准体系建设指南（2026 版）》的通知（工信部联科〔2026〕285 号）</h3><span class="extract-label">消息提取</span><p>人形机器人定位为人工智能驱动的新一代智能终端；标准体系分基础共性、类脑与智算、肢体与部组件、整机与系统、应用、安全伦理六部分；到 2028 年建成系统科学、协调配套的标准体系，完成至少 100 项关键标准，超过 200 家企事业单位开展宣贯推广。<br><a href="http://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_776d86618fbe4ee7a7965e5df7793a4c.html" target="_blank" rel="noopener">官方原文（工信部）</a></p><div class="interp"><span class="i-label">政策解读</span>人形机器人进入标准先行阶段：100 项关键标准、200 家单位宣贯。做具身智能的团队，标准参与本身就是占位；不做硬件的团队也可注意，智能终端被纳入 AI 版图，终端侧智能体的机会在扩围。</div></div>
+    <div class="tl policy-item" data-tags="entry rule data" id="chain-platform"><time>2026 年 12 月 2 日印发 · 12 月 10 日发布</time><h3>《工业和信息化部办公厅关于开展工业互联网平台培育培优工作的通知》（工信厅信发函〔2026〕604 号）</h3><span class="extract-label">消息提取</span><p>以平台智能化升级为主要方向，以数据和模型能力提升、人工智能融合应用为重点，提升平台「聚数据、用模型、出智能体」能力，落实「人工智能+制造」部署；同步印发《工业互联网平台培育培优工作方案（2026 版）》与《工业互联网平台智能化发展指引（2026 版）》。平台分专业型、行业型、协作型三类和基础级、成长级、引领级、生态级四级；申报主体为服务商和制造业企业，须为平台建设运营主体或自用主体，平台须稳定运行并具备安全防护能力。各地工信主管部门负责基础级、成长级认定，原则上 2027 年 3 月 31 日前完成，引领级、生态级遴选认定由工信部另行通知；成长级占本地区基础级、成长级总数比例不超过 50%。评价导向从功能和投入转向实际应用与价值创造，强调可量化的应用成效和可核算的经济效益。<br><a href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f24f8f067ea946f5976f0ee0508d3b4a.html" target="_blank" rel="noopener">官方原文（工信部）</a></p><div class="interp"><span class="i-label">政策解读</span>平台评价从「功能和投入」转向「实际应用与价值创造」，还要可量化、可核算。信号是堆功能、报投入的打法失效，能拿出应用成效和经济效益数据的平台与服务商占优；基础级、成长级认定在地方，2027 年 3 月底前完成，是近期的地方窗口。</div></div>
+    <div class="tl policy-item" data-tags="direction rule"><time>2026 年 12 月 9—10 日</time><h3>中央经济工作会议部署 2027 年经济工作</h3><span class="extract-label">消息提取</span><p>明确「深入推进『人工智能+』行动」，同时要求加强对人工智能就业影响的监测评估和有效应对、建立完善人工智能治理和风险防范处置体系。<br><a href="http://www.mee.gov.cn/ywdt/szyw/202612/t20261210_1189205.shtml" target="_blank" rel="noopener">来源链接</a></p><div class="interp"><span class="i-label">政策解读</span>最高层定调两件事：深入推进「人工智能+」，同时监测 AI 对就业的影响、完善治理与风险防范。读法是推进与治理并行——只讲降本增效、不讲就业与风险应对的方案，在政企语境里会越来越难过。</div></div>
+    <div class="tl policy-item" data-tags="entry"><time>2026 年 11—12 月</time><h3>「智赋万企」全国行（见下方专题拆解）</h3><span class="extract-label">消息提取</span><p>把上述路线落到中小企业：1000 场对接、2 万家服务、1000 个智能体、1000 个场景。是最后一公里的组织动员。</p><div class="interp"><span class="i-label">政策解读</span>这是把路线落到中小企业的组织动员：对接活动、需求诊断、服务供给清单、场景指引、培训、数据供给和 AI 企业培育组成闭环。文件不发钱、不设统一申报，价值在地方配套的名单与活动。下方有专题拆解。</div></div>
+    <div class="tl policy-item" data-tags="entry data"><time>2026年4月</time><h3>「模数共振」行动（工信厅联科函〔2026〕193号）</h3><span class="extract-label">消息提取</span><p>20+ 行业攻关行业模型、专用模型与特色智能体。<br><a href="https://www.ncsti.gov.cn/zcfg/zcwj/202605/t20260506_245797.html" target="_blank" rel="noopener">来源链接</a></p><div class="interp"><span class="i-label">政策解读</span>按行业攻关行业模型、专用模型与特色智能体，说明垂类模型是部委认可的路线。服务商选赛道时优先选已被点名攻关的行业，模型与智能体的验收口径更容易对齐。</div></div>
+    <div class="tl policy-item" data-tags="data entry"><time>2026 年 1 月</time><h3>《工业互联网和人工智能融合赋能行动方案》</h3><span class="extract-label">消息提取</span><p>到 2028 年推动 5 万家企业网络改造，建设 20 个行业数据集。<br><a href="https://www.shcn.gov.cn/col8341/20260108/1303899.html" target="_blank" rel="noopener">来源链接</a></p><div class="interp"><span class="i-label">政策解读</span>5 万家企业网络改造、20 个行业数据集，把工业互联网与 AI 绑在一起推进。信号是先联网、先有数据，再谈智能体；做企业数字化底座的团队，这是与 AI 方案打包销售的依据。</div></div>
+    <div class="tl policy-item" data-tags="money entry" id="chain-ai-manufacturing"><time>2026 年 1 月</time><h3>八部门《“人工智能+制造”专项行动实施意见》</h3><span class="extract-label">消息提取</span><p>2027 年推出 1000 个高水平工业智能体、100 个工业高质量数据集、推广 500 个典型应用场景；地方可发算力券 / 模型券。<br><a href="https://www.guiyang.gov.cn/zwgk/zdlyxxgk2024/jjgzlfz/dsjjsgl/dwjlhz/202602/t20260228_89589947.html" target="_blank" rel="noopener">来源链接</a></p><div class="interp"><span class="i-label">政策解读</span>1000 个工业智能体、100 个数据集、500 个场景的指标源头，并明确地方可发算力券、模型券。后来的词元券、模型券都从这里长出来；服务商帮客户申报时，先查本地券的品类与兑付规则。</div></div>
+    <div class="tl policy-item" data-tags="direction" id="chain-state-council"><time>2025 年 8 月</time><h3>国务院《关于深入实施“人工智能+”行动的意见》（国发〔2025〕11 号）</h3><span class="extract-label">消息提取</span><p>顶层文件。2027 年 AI 与六大领域广泛深度融合，智能终端、智能体普及率超 70%；2030 年超 90%。提出扶持「智能原生企业」。<br><a href="https://www.gov.cn/zhengce/content/202508/content_7037861.htm" target="_blank" rel="noopener">原文链接</a></p><div class="interp"><span class="i-label">政策解读</span>顶层文件定总盘子：2027 年智能终端、智能体普及率超 70%，2030 年超 90%，并扶持智能原生企业。后面所有部委与地方文件都是在拆这个指标。判断一个地方政策的力度，就看它把普及率指标拆到了哪一年、哪一类企业。</div></div>
+    <div class="tl policy-item" data-tags="direction entry"><time>2024 年 12 月</time><h3>中小企业数字化赋能专项行动方案（2025—2027）</h3><span class="extract-label">消息提取</span><p>四部门发布。100 个城市试点、4 万家企业转型、上云率超 40%。<br><a href="https://www.gov.cn/zhengce/zhengceku/202412/content_6992542.htm" target="_blank" rel="noopener">原文链接</a></p><div class="interp"><span class="i-label">政策解读</span>中小企业数智化的地基文件：100 个城市试点、4 万家企业转型、上云率超 40%。「智赋万企」是在这条线上叠加 AI 层。还没做完数字化底座的企业，AI 方案要和上云、数字化改造一起设计，别跳步。</div></div>
+  </div>
+</section>
+
+<section id="local">
+  <h2>地方落地：消息提取与政策解读 <small>按发布时间倒序，最新在前 · 共 17 条 · 钱和入口主要在这一节</small></h2>
+  <article class="card policy-item" data-tags="money entry data" style="margin-top:14px" id="local-shanghai-mosu"><span class="date-badge">2026-12-29 发布</span><span class="tag teal">上海 · 模塑申城 2.0</span><h3>上海市人民政府办公厅印发《上海市关于深入推进“模塑申城”加快智能经济发展的实施方案》的通知</h3><span class="extract-label">消息提取</span><p>沪府办发〔2026〕31号；文件成文于 2026 年 12 月 8 日，2026 年 12 月 29 日在上海市人民政府官网公开发布。</p><p>上海“模塑申城”2.0 实施方案，围绕基础支撑、智能原生新业态、“人工智能+”应用牵引、创新生态四方面提出 16 项重点任务，实施“一区一策”推进人工智能赋能产业转型；建设面向智能体的词元（Token）工厂、智能体开发平台/应用商店/技能市场，加大算力券、模型券、语料券支持；深化“模数共振”行动与制造业智能化成熟度评估，持续组织 FDE 培训，培育 OPC 社区。</p><p>到 2028 年重点领域智能体应用普及率达 85%，培育标志性智能原生产品和服务 100 个以上，推动 2 万台具身智能机器人实景应用，孵化人工智能相关创新企业 3000 家以上，带动人工智能产业规模超 8500 亿元。<br><br><a href="https://www.shanghai.gov.cn/zhengce/detail?businessId=05b8f85283d14f2388db7a39b6034ad9&amp;siteId=0001" target="_blank" rel="noopener">官方原文（上海市人民政府）</a></p><div class="interp"><span class="i-label">政策解读</span>上海是目前最完整的打包样本：普及率指标、词元工厂、技能市场、三类券和 FDE 培训同时推进。服务商的机会在上架技能与智能体、承接培训与场景项目；企业先核算券的抵扣，再决定模型与算力采购节奏。</div></article>
+  <article class="card policy-item" data-tags="data" style="margin-top:14px" id="local-liaoning"><span class="date-badge">2026-12-28 发布</span><span class="tag">辽宁 · 信息通信</span><h3>辽宁省「人工智能+」信息通信业高质量发展实施方案（2026—2028年）</h3><span class="extract-label">消息提取</span><p>辽宁省通信管理局印发，2026 年 12 月 28 日发布/刊载，落实工信部《「人工智能+信息通信」创新发展实施意见（2026—2028年）》。</p><p>四大方面部署 11 项重点任务（夯实网络底座、信息通信网络智能化升级、融合应用创新推广、行业治理和安全保障）；算力布局沈阳、大连「双核」，布局辽西北算力绿色中心，建设国家算力互联互通（辽宁）节点；到 2028 年城域算力 1 毫秒时延圈覆盖率不低于 75%；支持沿海主要港口智能调度、海洋牧场和海上风电智能监测；面向「2211」产业体系建成一批全连接工厂和融合应用示范项目。<br><br><a href="https://www.miit.gov.cn/xwfb/gxdt/dfdt/art/2026/art_e22483b253ea4d4bb483eddc940c45ec.html" target="_blank" rel="noopener">官方原文（工业和信息化部）</a></p><div class="interp"><span class="i-label">政策解读</span>辽宁按信息通信行业拆方案，核心是算力布局与网络底座。直接机会偏基建与融合应用示范；不在东北的团队可把它当作「行业条线逐个出方案」的信号，盯自己行业的省级版本。</div></article>
+  <article class="card policy-item" data-tags="money" style="margin-top:14px" id="local-nanjing"><span class="date-badge">2026-12-28 登记开启</span><span class="tag teal">南京 · 词元券兑付</span><h3>南京·2026—2027年词元券（第一批）兑付开启登记</h3><span class="extract-label">消息提取</span><p>南京市工业和信息化局、南京市财政局印发《关于组织2026—2027年南京市词元券（第一批）兑付的通知》，启动首批词元券兑付。补贴对象含南京市域内人工智能企业、制造业企业、高校院所及 OPC 等。</p><p>本次兑付 2026 年 7 月 1 日至 10 月 31 日发生的智算服务费用，费用须达 1 万元（含）以上，调用的生成式人工智能模型须已通过中央网信办备案，单个主体每年度原则上只申领一类。两类补贴：模型调用补贴优先支持调用大模型做智能体、智能终端、行业解决方案等产品开发与智能服务，按累计实际支付费用不超过 50%、最高 500 万元；智算租赁补贴中，OPC 企业及 OPC 社区运营单位不超过 50%、最高 25 万元，其他主体不超过 30%、最高 500 万元。</p><p><strong>登记时间：2026 年 12 月 28 日至 2027 年 1 月 10 日</strong>，线上登记（南京城市算力网平台「词元登记」模块，或经「宁企通」跳转）。</p><p>来源：《南京日报》12 月 26 日报道该通知（记者徐宁）。</p><div class="interp"><span class="i-label">政策解读</span>这是真金白银的兑付窗口，但条件细：费用期间、金额门槛、模型备案、单类申领都要对上。企业先自查台账再登记；服务商把「帮客户把调用成本做成可申报台账」做成服务，是低门槛切入点。信息来自《南京日报》报道，申报前以市工信局通知原文为准。</div></article>
+  <article class="card policy-item" data-tags="entry" style="margin-top:14px" id="local-beijing-jiebang"><span class="date-badge">2026-12-25 发布</span><span class="tag">北京 · 智慧城市场景揭榜</span><h3>北京市政务服务和数据管理局关于组织开展 2026 北京市智慧城市场景创新需求清单（第七批）揭榜工作的通知</h3><span class="extract-label">消息提取</span><p>北京市政务服务和数据管理局 2026 年 12 月 25 日发布。</p><p>发布第七批共 13 个场景需求，并同步启动揭榜，包括进口药品报检智能预审核、AI+劳动仲裁、企业统计报表智能申报审核、AR+AI 安全生产智控监管、建筑工程安全质量与资料合规智能监管等。鼓励有攻关能力的企业申报，可以联合体申报（1 家牵头），攻关周期不超过 1 年；通过数智北京创新中心门户（www.dibj.cn）「场景培育」栏目申报。</p><p><strong>申报截止：2027 年 1 月 15 日 17:00。</strong><br><br><a href="https://zwfwj.beijing.gov.cn/zwgk/2024zcwj/202612/t20261224_5015404.html" target="_blank" rel="noopener">官方原文（北京市政务服务和数据管理局）</a></p><div class="interp"><span class="i-label">政策解读</span>场景揭榜是需求侧最直接的入口：13 个场景、攻关周期不超过 1 年、可联合体申报。进口药品报检、劳动仲裁、统计报表、安全生产等场景都偏「审查与合规」型，适合有单据识别、规则校验能力的团队组队揭榜。</div></article>
+  <article class="card policy-item" data-tags="money entry" style="margin-top:14px" id="local-kunming-opc"><span class="date-badge">2026-12-25 公开</span><span class="tag teal">昆明 · OPC 生态</span><h3>昆明市人民政府办公室关于印发昆明市支持人工智能 OPC 创新创业发展若干措施的通知</h3><span class="extract-label">消息提取</span><p>昆明市人民政府办公室印发，昆政办〔2026〕47 号，2026 年 12 月 24 日印发、12 月 25 日公开，自印发之日起施行，有效期 2 年。</p><p>OPC 就是一人公司。重点支持四类：跨境出海、AI+内容创作、产业赋能、旅居创业。其中产业赋能型鼓励开发「小巧灵」的行业应用解决方案，并加强前沿部署工程师（FDE）的培育转化。社区按「低成本空间+普惠算力+全链条服务」来建，提供免费工位、普惠算力、模型接口和订单撮合，还支持工位注册。</p><p>政府部门、国企向 OPC 社区开放「首购首用」，推行 5 万元以下小额直采；产业链链主企业向社区发布小切口需求订单；定期发布能力、机会、案例三张清单并揭榜挂帅。符合条件的 OPC 创业者给 5000 元一次性创业补贴，电商创业项目最高 3 万元补贴。<br><br><a href="https://www.km.gov.cn/c/2026-12-25/5136365.shtml" target="_blank" rel="noopener">官方原文（昆明市人民政府）</a></p><div class="interp"><span class="i-label">政策解读</span>昆明把 OPC 写成完整的创业政策：免费工位、普惠算力、订单撮合、首购首用、5 万元以下直采，还点名培育 FDE。信号是一人公司被当作正式供给主体；小团队选城市落地时，这类「空间 + 算力 + 订单」打包政策值得逐项比价。</div></article>
+  <article class="card policy-item" data-tags="money data" style="margin-top:14px" id="local-heilongjiang"><span class="date-badge">2026-12-24 公开</span><span class="tag">黑龙江 · 数据产业</span><h3>黑龙江省人民政府办公厅关于印发《黑龙江省支持数据产业高质量发展若干政策措施》的通知</h3><span class="extract-label">消息提取</span><p>黑龙江省人民政府办公厅印发，黑政办发〔2026〕28 号，2026 年 12 月 23 日印发、12 月 24 日在省政府门户公开，有效期 3 年。</p><p>支持建数据基础设施节点、可信数据空间和行业高质量数据集。拿到国家资金支持的数据基础设施、高质量数据集、国际合作项目，省级再按 20% 配套补助，单个项目最高 1000 万元。数据标注企业有效工位达到 100 席起，按 1000 元/席·月补贴，单户一年最高 500 万元；用人工智能标注工具的工位，补贴再上浮 50%（不超年度上限）。</p><p>支持人工智能模型应用，符合条件的采购主体可享一定比例的模型券补贴；同时布局人工智能 OPC 生态社区，并纳入孵化器支持。<br><br><a href="https://www.hlj.gov.cn/hlj/c108381/202612/c00_32007856.shtml" target="_blank" rel="noopener">官方原文（黑龙江省人民政府）</a></p><div class="interp"><span class="i-label">政策解读</span>黑龙江给数据产业明码标价：标注工位按席补贴、用 AI 标注工具再上浮，国家项目省级配套 20%。数据标注与数据集建设在这里是可算账的生意；同时布局 OPC 社区与模型券，供给侧扶持成套出现。</div></article>
+  <article class="card policy-item" data-tags="entry" style="margin-top:14px" id="local-beijing-service-org"><span class="date-badge">2026-12-24 发布</span><span class="tag teal">北京 · 服务机构征集</span><h3>北京市经济和信息化局《关于征集中小企业服务机构的通知》</h3><span class="extract-label">消息提取</span><p>北京市经济和信息化局 2026 年 12 月 24 日发布，面向中小企业服务机构公开征集，服务机构与服务产品分批征集、滚动入库，入库有效期三年。</p><p>征集方向包括中小企业数智转型产品领域的人工智能方向（智能体应用、大模型部署调用与精调、AIGC 创作工具平台、智能算力租赁、合规数据等生产要素服务）和数字化赋能方向，另征集 OPC 成长社区。申报条件要点：在京有固定经营场所、近三年无严重失信记录；近 12 个月服务北京市中小微企业成功案例不少于 15 个，原则上上一年度营业收入不低于 800 万元；服务产品须有明确服务内容和收费标准。</p><p><strong>申请方式：</strong>登录北京市中小企业公共服务平台（www.smebj.cn）网上申报。方向 1—4 选「2027 年北京市中小企业服务券服务机构申请」，<strong>本批次截止 2027 年 1 月 8 日</strong>；OPC 成长社区选「2027 年 OPC 成长社区申请」，<strong>截止 2027 年 4 月 30 日</strong>。<br><br><a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261224_5015102.html" target="_blank" rel="noopener">官方原文（首都之窗）</a></p><div class="interp"><span class="i-label">政策解读</span>服务机构入库是北京市场的门票：三年有效、滚动征集，但门槛不低——近 12 个月服务案例不少于 15 个、上一年度营收原则上不低于 800 万元。达不到的团队考虑与入库机构合作供货，先进生态再争名分。</div></article>
+  <article class="card policy-item" data-tags="money entry" style="margin-top:14px" id="local-shanghai-opc"><span class="date-badge">2026-12-23 公开</span><span class="tag">上海 · OPC 生态</span><h3>上海市人民政府办公厅印发《上海市关于加快人工智能驱动创新创业生态建设的实施意见》的通知</h3><span class="extract-label">消息提取</span><p>上海市人民政府办公厅 2026 年 12 月 18 日印发，2026 年 12 月 23 日公开；市经济信息化委同步印发配套「沪十条」。</p><p>培育以人工智能驱动经营活动的初创微型企业（OPC），以 OPC 社区为载体汇聚空间、要素与服务。词元补贴由市区两级财政保障，在市级数智云端社区服务平台以「免申即享、即用即补」发放，每家 OPC 每月最高 5000 元、总计最高 5 万元；培育成效显著的 OPC 社区每年最高奖励 500 万元。</p><p>服务即软件型 OPC 瞄准医疗、教育、咨询、法律、财税、金融等垂直领域，把专业能力标准化为可重复销售的产品和服务；政府帮对接首场景、首订单，鼓励政府机关、事业单位和国有企业使用 OPC 产品，并编制发布 OPC 应用场景目录。线上技能库汇聚智能体、工具组件等云服务资源并给调用额度，鼓励 OPC 上架自研工具与行业解决方案；支持工位登记注册、企业开办 1 天办结。<br><br><a href="https://www.shanghai.gov.cn/nw12344/20261223/57b7e1f7214842e1b39cb06ede790937.html" target="_blank" rel="noopener">官方原文（上海市人民政府）</a></p><div class="interp"><span class="i-label">政策解读</span>上海 OPC 政策的亮点是词元补贴「免申即享、即用即补」和政府帮对接首场景、首订单。服务即软件型 OPC 被点名瞄准医疗、法律、财税等垂直领域——把专业能力做成可重复销售的产品，是政策鼓励的形态。</div></article>
+  <article class="card policy-item" data-tags="data entry" style="margin-top:14px" id="local-beijing-dataset"><span class="date-badge">2026-12-21 发布</span><span class="tag teal">北京 · 数据集征集</span><h3>北京·2026 年第四批人工智能高质量数据集需求清单公开征集建设单位</h3><span class="extract-label">消息提取</span><p>北京市经济和信息化局 2026 年 12 月 21 日发布（首都之窗）。在前三批基础上发布第四批高质量数据集需求清单，面向全社会公开征集建设单位。</p><p>建设单位须为在北京市注册、具备独立法人资格的企业或新型研发机构，近三年经营状况良好，可联合体申报；数据集须严格对照需求清单方向、内容及标准，可直接用于人工智能模型开发训练，助力大模型、智能体等应用落地；同一申报单位同一批次牵头或参与建设的数据集总数不超过 5 个。后续新增数据集应用需求可常态化报送，滚动纳入下一批清单。</p><p><strong>申报截止：2027 年 1 月 31 日</strong>，逾期不予受理。</p><p>一句话看点：地方在按「先出需求清单、再公开征集建设单位」的方式批量补高质量数据集，数据治理与数据集建设的服务机会从政策口号变成了有截止日的申报窗口（限北京注册主体，外地主体可联合体参与或对照本地同类清单）。<br><br><a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261221_5007185.html" target="_blank" rel="noopener">官方原文（首都之窗）</a></p><div class="interp"><span class="i-label">政策解读</span>北京按「先出需求清单、再征集建设单位」批量补数据集，且可常态化报送新需求。限北京注册主体，外地团队走联合体或把这套打法复制到本地清单；数据集建设正在变成有截止日的标准化采购。</div></article>
+  <article class="card policy-item" data-tags="money" style="margin-top:14px" id="local-chongqing"><span class="date-badge">2026-12-20 发布</span><span class="tag">重庆 · 奖补与算力券/词元券</span><h3>重庆·「人工智能+制造」奖补与算力券/词元券</h3><span class="extract-label">消息提取</span><p>《重庆市稳就业稳企业稳市场稳预期若干政策举措》，重庆市人民政府办公厅印发，渝府办发〔2026〕63 号，2026 年 12 月 18 日印发，重庆市人民政府网站 2026 年 12 月 20 日发布。</p><p>加速「人工智能+制造」场景解决方案攻关，工业领域高质量数据集、可信数据空间、垂类大模型、智能体按不超过研发投入额 30%、单个项目最高 300 万元补助；智能制造 / 数字化转型 /「人工智能+制造」/ 人工智能安全治理公共服务平台按建设投入 20%、最高 300 万元；中小企业链式协同数智改造按技改投入 20%、每条产业链最高 500 万元。</p><p>发行「算力券」「词元券」支持数据标注、大模型训练推理与智能体开发，算力券每年每单位最高 1000 万元、词元券最高 100 万元（智算或词元投入占研发投入超 30% 的项目按研发投入 10% 补贴）。<br><br><a href="https://www.12371.gov.cn/h5/article/1584134199799537664/h5/content_1584134199799537664.html" target="_blank" rel="noopener">文件全文</a> &nbsp;·&nbsp; <a href="http://www.cq.gov.cn/ywdt/jrcq/202612/t20261220_16797622.html" target="_blank" rel="noopener">重庆市人民政府网站发布页</a></p><div class="interp"><span class="i-label">政策解读</span>重庆把奖补与券组合使用：数据集、垂类模型、智能体按研发投入比例补助，算力券、词元券按年封顶。读法是研发投入的账要做规范——补贴按投入比例算，台账质量直接决定能拿多少。</div></article>
+  <article class="card policy-item" data-tags="entry money" style="margin-top:14px" id="local-guangdong-trad"><span class="date-badge">2026-12-15 公开</span><span class="tag">广东 · 最新地方政策</span><h3>广东·传统制造业优化升级意见（人工智能为核心引擎）</h3><span class="extract-label">消息提取</span><p>中共广东省委办公厅、广东省人民政府办公厅《关于加快推进传统制造业优化升级的意见》，文件落款 2026 年 7 月 2 日，广东省人民政府门户网站 2026 年 12 月 15 日公开全文。</p><p>以人工智能为核心引擎多维度赋能制造业，培育引进高水平赋能服务机构、建立赋能资源库实现供需精准对接；实施「模数共振」行动，支持行业大模型、专用垂直大模型及工业智能体研发，面向质量检测、工艺优化、设备运维等场景；推动企业「上网用云赋智」，支持中小企业加快轻量化数字工具应用，推进智能工厂梯度培育。</p><p>目标 2028 年数字化转型、智能化改造加速推进，2030 年传统制造业提质增效明显、国际竞争力显著增强；强化资金支持，研究制定针对传统制造业的专项支持政策，培养数字技术工程师、首席人工智能官等人才。</p><p>12 月 24 日省新闻办发布会进一步明确：全省规模以上工业企业到 2027 年底实现数字化转型全覆盖、到 2028 年底实现人工智能应用全覆盖；将配套制定 20 余项细分行业行动方案，形成「1+N」政策体系；开展企业人工智能诊断，按「需求诊断、供需对接、落地实施、核验奖补」路径赋能。<br><br><a href="https://www.gd.gov.cn/gdywdt/gdyw/content/post_4993748.html" target="_blank" rel="noopener">官方原文（广东省人民政府门户网站）</a> &nbsp;·&nbsp; <a href="https://www.gd.gov.cn/hdjl/hygq/content/post_5009284.html" target="_blank" rel="noopener">省新闻办发布会（广东省人民政府门户网站）</a></p><div class="interp"><span class="i-label">政策解读</span>广东把目标定到「全覆盖」：2027 年数字化转型、2028 年 AI 应用，并配套 20 余项细分行业方案和企业 AI 诊断。诊断环节被写进官方路径，意味着谁做诊断谁定义需求；服务商应争取进入赋能资源库与诊断环节。</div></article>
+  <article class="card policy-item" data-tags="money" style="margin-top:14px" id="local-shenzhen-model"><span class="date-badge">2026-12-14 公示</span><span class="tag">深圳 · 模型券兑现</span><h3>2026 年打造人工智能先锋城市项目扶持计划（第三批）拟资助项目公示</h3><span class="extract-label">消息提取</span><p>深圳市工业和信息化局 2026 年 12 月 14 日发布。依据深工信规〔2026〕1 号，本批为模型券（兑现）项目第三批拟资助公示，公示期 2026 年 12 月 14 日至 12 月 18 日共 5 个工作日。模型券从政策文本走到兑现公示，说明地方补贴已进入可核验、可兑付阶段。<br><br><a href="https://gxj.sz.gov.cn/xxgk/xxgkml/qt/tzgg/content/post_13111544.html" target="_blank" rel="noopener">官方原文（深圳市工业和信息化局）</a></p><div class="interp"><span class="i-label">政策解读</span>模型券进入拟资助公示，说明深圳的补贴已走完申报、评审到兑现阶段。公示名单本身是情报：看哪些企业在用模型、用到什么规模，就是现成的客户与竞对地图。</div></article>
+  <article class="card policy-item" data-tags="entry" style="margin-top:14px" id="local-beijing-package"><span class="date-badge">2026-12-14 发布</span><span class="tag teal">北京 · 新征集窗口</span><h3>北京市经济和信息化局关于征集北京市制造业数字化转型服务套餐的通知</h3><span class="extract-label">消息提取</span><p>北京市经济和信息化局 2026 年 12 月 10 日成文，2026 年 12 月 14 日在首都之窗（北京市人民政府门户网站）发布。继江苏服务商征集后，这是又一地方把智能体部署写进标准化服务套餐征集的样本。</p><p>面向基础薄弱制造业企业，征集标准化、轻量化、模块化的数字化转型服务套餐。两大方向为业务数字化管理（五类 16 个环节）与数据及人工智能服务（二类 4 个环节），人工智能服务类明确包括 AI 开发平台建设、智能体部署与应用。套餐须覆盖 20 个转型环节中至少 3 个、实施周期不超过 3 个月，每家服务商只能申报一个套餐（可联合提供、只能一家作申报主体）；人工智能类产品须明确词元收费标准。审核通过公示后纳入本市服务套餐清单并开展供需对接，由企业自主选择；推动企业完成数字化转型能力提升的服务商，可考虑在 2027 年高精尖相关方向给予一定支持。</p><p><strong>申报截止：2027 年 1 月 6 日前</strong>，将申报材料盖章扫描件及电子版按通知邮箱提交。<br><br><a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261214_4990663.html" target="_blank" rel="noopener">官方原文（首都之窗）</a></p><div class="interp"><span class="i-label">政策解读</span>北京把服务做成标准套餐征集：至少覆盖 3 个转型环节、周期不超过 3 个月、AI 类产品须明示词元收费。信号是政府在替中小企业做「菜单」，服务商要把产品拆成可标价、可组合的套餐，而不是一单一议。</div></article>
+  <article class="card policy-item" data-tags="entry" style="margin-top:14px" id="local-shenzhen-gov"><span class="date-badge">2026-12-10 发布</span><span class="tag teal">深圳 · 政务场景清单</span><h3>《2026 年政务领域人工智能应用场景清单（第二批）》</h3><span class="extract-label">消息提取</span><p>深圳市政务服务和数据管理局 2026 年 12 月 10 日发布，共 35 个应用场景；原定第三批与第二批合并发布、不再单独发布，要求各责任单位加快推进场景落地。政务场景清单是服务商对接需求、找准切入点的直接入口。<br><br><a href="https://www.sz.gov.cn/szzsj/gkmlpt/content/13/13106/post_13106797.html#19237" target="_blank" rel="noopener">官方原文（深圳政府在线）</a></p><div class="interp"><span class="i-label">政策解读</span>35 个政务场景清单是深圳政务侧的需求地图，且明确要求加快落地、不再等下一批。做政务 AI 的团队按清单逐项对责任单位找切入点，比泛泛拜访有效得多。</div></article>
+  <article class="card policy-item" data-tags="rule entry" style="margin-top:14px" id="local-guangzhou"><span class="date-badge">2026-12-09 公布</span><span class="tag">广州 · 地方政策</span><h3>《广州市人工智能发展促进条例》</h3><span class="extract-label">消息提取</span><p>广州市人民代表大会常务委员会，2026年12月9日公布，2027年1月1日起施行；广州市首部人工智能领域地方性法规，共22条（2026年10月23日市人大常委会通过，2026年11月27日省人大常委会批准）。</p><p>市发改部门每年统一发布人工智能应用场景需求清单、新技术新产品能力清单、示范应用清单三张清单；企业免费提供新技术新产品试用的，推荐给机关事业单位国企试用并可出具使用评价报告，破解“首用难”；统筹建设智能算力基础设施与全市算力协同调度平台，提供普惠算力服务；对新技术新产品实行包容审慎、分类分级监管，明确生成合成内容标识义务与五类禁止行为。<br><br><a href="https://www.rd.gz.cn/xwdt/content/post_271550.html" target="_blank" rel="noopener">广州市人大常委会相关页面</a></p><div class="interp"><span class="i-label">政策解读</span>广州用地方性法规把三张清单、首用机制、普惠算力和分类分级监管固定下来，稳定性高于一般政策文件。企业免费试用换使用评价报告，是破解首单难的官方通道；生成合成内容标识义务则要写进产品默认配置。</div></article>
+  <article class="card policy-item" data-tags="money entry" style="margin-top:14px" id="local-guangdong-yuezhi"><span class="date-badge">2026-10-20 启动</span><span class="tag">广东 · 跑在前面</span><h3>粤智赋万企行</h3><span class="extract-label">消息提取</span><p>2026 年 10 月 20 日启动，早于国家文件。30 支「翻译官」团队下沉工厂（实质就是 FDE）；「粤智赋」平台已有 1200+ 赋能机构、近 3000 项资源。《广东省制造业赋能奖励专项资金方案（2026—2028）》为事后奖补、分 5 档、单项目最高 1500 万元——注意：奖补对象是做转型的制造企业，服务商的收益是客户立项意愿变强、验收口径可对齐。<br><br><a href="https://www.gd.gov.cn/hdjl/hygq/content/post_4968731.html" target="_blank" rel="noopener">广东省政府相关页面</a></p><div class="interp"><span class="i-label">政策解读</span>广东跑在国家文件前面：30 支「翻译官」团队下沉工厂就是 FDE 的地方版，平台已有 1200+ 赋能机构。奖补对象是制造企业，服务商的收益是客户立项意愿变强、验收口径可对齐——卖方案时把奖补申报路径一并讲清。</div></article>
+  <article class="card policy-item" data-tags="entry" style="margin-top:14px" id="local-jiangsu"><span class="date-badge">2026 年 10—11 月</span><span class="tag teal">江苏 · 格式样本</span><h3>AI 应用服务商征集</h3><span class="extract-label">消息提取</span><p>按五类征集：咨询规划、交付实施、运营管理、安全治理、配套服务，并单设 FDE 团队专项填报。线上申报（政务服务网法人账号 / 企业码），首批 2026 年 10—11 月已截止——价值在于看清各地征集的材料格式，提前备好可复用材料包。<br><br><a href="https://www.suzhou.gov.cn/szsrmzf/rdwd7/202610/1728b281349745fba2486c0dfc8f15e7.shtml" target="_blank" rel="noopener">江苏征集问答</a></p><div class="interp"><span class="i-label">政策解读</span>江苏征集的价值在格式：五类服务加 FDE 团队专项填报，基本是各地征集的模板。首批已截止，但把材料包按这个格式备好，下一批和外省同类征集都能直接复用。</div></article>
+  <div class="callout" style="margin-top:14px"><strong style="font-family:system-ui,sans-serif">通用参与路径：</strong><span style="font-family:system-ui,sans-serif;color:var(--muted)"> 企业报名地方对接专场 / 线上提交需求 → 服务商进入省级资源库 → 参与诊断、培训、标杆评选 → 项目落地后申报地方事后奖补。各省方案多在 2027 年初密集出台，每半年是报送与评估节点。</span></div>
+</section>
+
+<section id="zhifu">
+  <h2>专题拆解：「智赋万企」人工智能赋能中小企业全国行 <small>工信部办公厅 · 工信厅企业函〔2026〕531 号 · 2026 年 12 月 2 日发布</small></h2>
+  <p class="muted">要解决三个老问题：企业认知不足、供需对接不畅、要素保障不强。依据是「十五五」规划纲要中「健全中小企业数智赋能服务体系」的要求。</p>
+
+  <div class="stats">
+    <div class="stat"><b>1000+</b><span>场供需对接活动</span></div>
+    <div class="stat"><b>2 万+</b><span>家累计服务中小企业</span></div>
+    <div class="stat"><b>1000+</b><span>个工业智能体</span></div>
+    <div class="stat"><b>1000+</b><span>个典型应用场景 · 1000+ 家 AI 小巨人</span></div>
+  </div>
+
+  <h3 style="margin-top:22px">六项任务 = 一条完整闭环</h3>
+  <div class="grid3" style="margin-top:12px">
+    <article class="card"><span class="tag">01 入口</span><h3>企业需求诊断</h3><p>专家团入企诊断，产出分行业需求清单。谁做诊断，谁定义后面的需求。</p></article>
+    <article class="card"><span class="tag teal">02 供给</span><h3>服务供需适配</h3><p>培育「小快轻准」产品、垂域模型与工业智能体，形成服务供给清单并推动项目落地。</p></article>
+    <article class="card"><span class="tag teal">03 推广</span><h3>应用场景指引</h3><p>场景图谱、现场观摩、「看样学样」——用可参观的样板带动复制。</p></article>
+    <article class="card"><span class="tag amber">04 人才</span><h3>人才技能培训</h3><p>模型选型、部署、数据治理、安全合规课程免费开放，培养复合型人才。</p></article>
+    <article class="card"><span class="tag amber">05 数据</span><h3>高质量数据供给</h3><p>数据清洗、标注、知识沉淀，建设细分行业高质量数据集并开放共享。</p></article>
+    <article class="card"><span class="tag">06 生态</span><h3>培育 AI 企业</h3><p>创业支持、开源创业、孵化载体与融资对接，目标新增 1000 家 AI 领域小巨人。</p></article>
+  </div>
+
+  <h3 style="margin-top:24px">三个值得注意的新提法</h3>
+  <div class="grid3" style="margin-top:12px">
+    <article class="card"><h3>前线部署工程师（FDE）</h3><p>文件明确鼓励服务商探索 FDE 驻企模式，覆盖场景挖掘、方案设计、快速开发、部署验证、迭代优化全流程。这是 FDE 首次进入部委文件。</p></article>
+    <article class="card"><h3>「小快轻准」</h3><p>小：细分行业；快：周期短；轻：成本低；准：解决具体痛点。这是官方给中小服务商的产品定义。</p></article>
+    <article class="card"><h3>工业智能体</h3><p>与「人工智能+制造」的 1000 个智能体指标同源，是多份文件共同的抓手，地方有报数和评选动力。</p></article>
+  </div>
+  <p class="muted" style="margin-top:14px">组织方式：工信部只做统筹、经验推广、编读本和线上专区；各地中小企业主管部门负责落地，每半年报送成果。文件没有申报程序、名额分配和资金安排——所以钱和入口都在地方。</p>
+  <p style="font-family:system-ui,sans-serif;font-size:14px"><a href="https://www.gov.cn/zhengce/zhengceku/202612/content_7087890.htm" target="_blank" rel="noopener">→ 官方原文（中国政府网）</a> &nbsp;·&nbsp; <a href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_0e15e841adaf44da8a6f8f9e43539d8b.html" target="_blank" rel="noopener">工信部原文</a></p>
+</section>
+
+<section id="framework">
+  <h2>官方方法论：《中小企业人工智能应用参考读本（2026 年版）》 <small>2026年12月2日发布，是官方认可的选型框架和沟通话术</small></h2>
+  <div class="grid3" style="margin-top:14px">
+    <article class="card"><h3>四类场景：用在哪儿</h3><p><strong>帮人看</strong>（识别 / 异常）· <strong>帮人算</strong>（预测 / 优化）· <strong>帮人创</strong>（生成 / 设计）· <strong>帮人做</strong>（判断转操作）</p></article>
+    <article class="card"><h3>五层架构：如何作用</h3><p>基础层 → 数据层 → 模型层 → 编排层 → 应用层。写方案、报标杆时对齐这五层，评审沟通成本最低。</p></article>
+    <article class="card"><h3>四条路径：怎么应用</h3><p><strong>直接买、做适配、做微调、深度练</strong>——按企业数据和能力成熟度选路径，不必一步到位。</p></article>
+  </div>
+  <p class="muted" style="margin-top:12px"><a href="https://www.miit.gov.cn/jgsj/qyj/gzdt/art/2026/art_517504acbcb14c7dac7b8f1d04aff234.html" target="_blank" rel="noopener">→ 工信部对《读本（2026 年版）》的解读</a></p>
+</section>
+
+<section id="opportunity">
+  <h2>市场机会评级 <small>方向都对，确定性差别很大——按「文件是否点名、地方是否有动力、是否能沉淀为产品」打分</small></h2>
+  <div style="overflow-x:auto;margin-top:14px">
+  <table>
+    <thead><tr><th style="width:20%">机会</th><th style="width:14%">确定性</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td><strong>FDE / 驻企交付</strong></td><td><span class="stars">★★★★★</span></td><td>文件明确写、江苏单列、广东已组 30 支团队。市场缺的不是模型，是能把 AI 装进业务流程的人。</td></tr>
+      <tr><td><strong>垂直行业智能体</strong></td><td><span class="stars">★★★★★</span></td><td>1000 个指标要报数，地方有采购和评选动力。前提是做成可复制产品，别做纯定制外包。</td></tr>
+      <tr><td><strong>数据治理 / 企业知识库</strong></td><td><span class="stars">★★★★☆</span></td><td>需求刚性、现金流好。差异点在合规：清洗、标注、知识沉淀和安全能力要写进方案。</td></tr>
+      <tr><td><strong>AI 培训与陪跑</strong></td><td><span class="stars">★★★☆☆</span></td><td>免费课程由政府和平台做，付费空间在行业实操和「诊断 + 培训 + 轻定制」。是入口，不是主业。</td></tr>
+      <tr><td><strong>开源商业化 / 小团队起步</strong></td><td><span class="stars">★★★☆☆</span></td><td>适合起步验证；交付非标、回款慢、难规模化，要尽早沉淀为标准产品。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="callout"><strong style="font-family:system-ui,sans-serif">冷静面 ①</strong><p style="font-family:system-ui,sans-serif;color:var(--muted);margin:6px 0 0">2 万家 ÷ 1000 场 ≈ 每场 20 家，单场客单价有限。别把对接活动当主要收入，它是获客和占位渠道。</p></div>
+    <div class="callout"><strong style="font-family:system-ui,sans-serif">冷静面 ②</strong><p style="font-family:system-ui,sans-serif;color:var(--muted);margin:6px 0 0">政策项目制容易把公司做成外包。正确姿势：用政策订单养产品，而不是为政策做项目。</p></div>
+  </div>
+</section>
+
+<section id="action">
+  <h2>如果要动手：建议的顺序</h2>
+  <ol class="checklist" style="margin-top:14px">
+    <li><b>1. 选场景，做「小快轻准」标准产品</b>挑 1–2 个细分行业痛点，做成标准化产品 + 可复制交付包，每个场景一页「痛点—做法—收益—部署」。</li>
+    <li><b>2. 进资源库</b>盯本省工信部门的服务商征集 / 赋能资源库，按五类服务 + FDE 团队提前备好材料（案例、人员、合规说明）。</li>
+    <li><b>3. 借活动获客</b>报名对接专场做现场诊断，进入地方「需求清单」；争取入选省级标杆和读本案例，让官方帮你做复制推广。</li>
+    <li><b>4. 卡资金窗口</b>地方专项多为事后奖补，项目先按「能验收、能申报」的口径设计，注意与技改、数字化转型资金不重复申报。</li>
+    <li><b>5. 守合规与真实性红线</b>申报材料分清「已上线 / 试点 / 规划」三档，只报真实案例；数据服务把合规能力做成差异点。</li>
+    <li><b>6. 跟节奏</b>每半年是地方报送和资源重新分配的窗口；名单和案例先到先得，早期占位价值最大。</li>
+  </ol>
+
+  <h3 style="margin-top:26px">能帮地方完成哪些指标，就是谈判筹码</h3>
+  <div style="overflow-x:auto;margin-top:10px">
+  <table>
+    <thead><tr><th>政策指标</th><th>服务商可贡献的形态</th></tr></thead>
+    <tbody>
+      <tr><td>1000 场对接活动</td><td>提供诊断工具包 + 讲师，低成本参与每场活动</td></tr>
+      <tr><td>2 万家企业覆盖</td><td>轻量工具包 + 免费诊断批量覆盖，再转付费深化</td></tr>
+      <tr><td>1000 个工业智能体</td><td>每个标准化产品登记为一个可验收的智能体（有感知—决策—执行闭环、可审计、有量化收益）</td></tr>
+      <tr><td>1000 个典型场景</td><td>把已落地的真实场景整理成可申报、可观摩的案例</td></tr>
+      <tr><td>高质量数据集</td><td>行业价格库、业务本体、规章知识库等沉淀型资产</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="margin-top:10px">话术转换：不是「我来卖软件」，而是「我能帮你把指标做实、把案例做出来」。</p>
+</section>
+
+<section id="sources">
+  <h2>信息来源</h2>
+  <ul class="sources">
+    <li>工信部通知原文（中国政府网）：<a href="https://www.gov.cn/zhengce/zhengceku/202612/content_7087890.htm" target="_blank" rel="noopener">gov.cn/zhengce/zhengceku/202612/content_7087890.htm</a></li>
+    <li>工信部通知原文：<a href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_0e15e841adaf44da8a6f8f9e43539d8b.html" target="_blank" rel="noopener">miit.gov.cn</a></li>
+    <li>国务院「人工智能+」行动意见：<a href="https://www.gov.cn/zhengce/content/202508/content_7037861.htm" target="_blank" rel="noopener">gov.cn/zhengce/content/202508/content_7037861.htm</a></li>
+    <li>中小企业数字化赋能专项行动方案（2025—2027）：<a href="https://www.gov.cn/zhengce/zhengceku/202412/content_6992542.htm" target="_blank" rel="noopener">gov.cn/zhengce/zhengceku/202412/content_6992542.htm</a></li>
+    <li>八部门《“人工智能+制造”专项行动实施意见》：<a href="https://www.guiyang.gov.cn/zwgk/zdlyxxgk2024/jjgzlfz/dsjjsgl/dwjlhz/202602/t20260228_89589947.html" target="_blank" rel="noopener">guiyang.gov.cn</a></li>
+    <li>《工业互联网和人工智能融合赋能行动方案》：<a href="https://www.shcn.gov.cn/col8341/20260108/1303899.html" target="_blank" rel="noopener">shcn.gov.cn</a></li>
+    <li>「模数共振」行动（工信厅联科函〔2026〕193号）：<a href="https://www.ncsti.gov.cn/zcfg/zcwj/202605/t20260506_245797.html" target="_blank" rel="noopener">ncsti.gov.cn</a></li>
+    <li>《广州市人工智能发展促进条例》：<a href="https://www.rd.gz.cn/xwdt/content/post_271550.html" target="_blank" rel="noopener">rd.gz.cn</a></li>
+    <li>广东「粤智赋万企行」：<a href="https://www.gd.gov.cn/hdjl/hygq/content/post_4968731.html" target="_blank" rel="noopener">gd.gov.cn</a></li>
+    <li>江苏 AI 应用服务商征集问答：<a href="https://www.suzhou.gov.cn/szsrmzf/rdwd7/202610/1728b281349745fba2486c0dfc8f15e7.shtml" target="_blank" rel="noopener">suzhou.gov.cn</a></li>
+    <li>《读本（2026 年版）》解读（工信部）：<a href="https://www.miit.gov.cn/jgsj/qyj/gzdt/art/2026/art_517504acbcb14c7dac7b8f1d04aff234.html" target="_blank" rel="noopener">miit.gov.cn</a></li>
+    <li>《工业和信息化部办公厅关于开展工业互联网平台培育培优工作的通知》（工信厅信发函〔2026〕604 号）：<a href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f24f8f067ea946f5976f0ee0508d3b4a.html" target="_blank" rel="noopener">miit.gov.cn</a></li>
+    <li>中央经济工作会议部署 2027 年经济工作（2026 年 12 月 9—10 日）：<a href="http://www.mee.gov.cn/ywdt/szyw/202612/t20261210_1189205.shtml" target="_blank" rel="noopener">mee.gov.cn</a></li>
+    <li>北京市经济和信息化局关于征集北京市制造业数字化转型服务套餐的通知：<a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261214_4990663.html" target="_blank" rel="noopener">beijing.gov.cn/zhengce/zhengcefagui/202612/t20261214_4990663.html</a></li>
+    <li>中共广东省委办公厅、广东省人民政府办公厅《关于加快推进传统制造业优化升级的意见》：<a href="https://www.gd.gov.cn/gdywdt/gdyw/content/post_4993748.html" target="_blank" rel="noopener">gd.gov.cn/gdywdt/gdyw/content/post_4993748.html</a></li>
+    <li>工业和信息化部等九部门关于印发《国家人形机器人产业标准体系建设指南（2026 版）》的通知（工信部联科〔2026〕285 号）：<a href="http://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_776d86618fbe4ee7a7965e5df7793a4c.html" target="_blank" rel="noopener">miit.gov.cn</a></li>
+    <li>深圳市工业和信息化局关于 2026 年打造人工智能先锋城市项目扶持计划（第三批）拟资助项目公示的通知：<a href="https://gxj.sz.gov.cn/xxgk/xxgkml/qt/tzgg/content/post_13111544.html" target="_blank" rel="noopener">gxj.sz.gov.cn</a></li>
+    <li>深圳市政务服务和数据管理局《2026 年政务领域人工智能应用场景清单（第二批）》：<a href="https://www.sz.gov.cn/szzsj/gkmlpt/content/13/13106/post_13106797.html#19237" target="_blank" rel="noopener">sz.gov.cn</a></li>
+    <li>《重庆市稳就业稳企业稳市场稳预期若干政策举措》（渝府办发〔2026〕63 号）文件全文：<a href="https://www.12371.gov.cn/h5/article/1584134199799537664/h5/content_1584134199799537664.html" target="_blank" rel="noopener">12371.gov.cn</a></li>
+    <li>《重庆市稳就业稳企业稳市场稳预期若干政策举措》重庆市人民政府网站发布页：<a href="http://www.cq.gov.cn/ywdt/jrcq/202612/t20261220_16797622.html" target="_blank" rel="noopener">cq.gov.cn/ywdt/jrcq/202612/t20261220_16797622.html</a></li>
+    <li>北京·2026 年第四批人工智能高质量数据集需求清单公开征集建设单位（北京市经济和信息化局）：<a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261221_5007185.html" target="_blank" rel="noopener">beijing.gov.cn/zhengce/zhengcefagui/202612/t20261221_5007185.html</a></li>
+    <li>八部门《关于完善民营企业参与国家重大项目建设长效机制的实施方案》（发改投资〔2026〕1766 号，国家发展和改革委员会）：<a href="http://www.ndrc.gov.cn/xxgk/jd/jd/202612/t20261221_1410728.html" target="_blank" rel="noopener">ndrc.gov.cn/xxgk/jd/jd/202612/t20261221_1410728.html</a></li>
+    <li>国家发展改革委、国家数据局《关于开展数据赋能服务业扩能提质行动的通知》（发改数据〔2026〕1801 号，国家发展和改革委员会）：<a href="http://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261223_1410783.html" target="_blank" rel="noopener">ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261223_1410783.html</a></li>
+    <li>上海市人民政府办公厅印发《上海市关于加快人工智能驱动创新创业生态建设的实施意见》的通知（上海市人民政府）：<a href="https://www.shanghai.gov.cn/nw12344/20261223/57b7e1f7214842e1b39cb06ede790937.html" target="_blank" rel="noopener">shanghai.gov.cn/nw12344/20261223/57b7e1f7214842e1b39cb06ede790937.html</a></li>
+    <li>北京市经济和信息化局《关于征集中小企业服务机构的通知》（首都之窗）：<a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261224_5015102.html" target="_blank" rel="noopener">beijing.gov.cn/zhengce/zhengcefagui/202612/t20261224_5015102.html</a></li>
+    <li>广东《关于加快推进传统制造业优化升级的意见》省新闻办发布会（广东省人民政府门户网站）：<a href="https://www.gd.gov.cn/hdjl/hygq/content/post_5009284.html" target="_blank" rel="noopener">gd.gov.cn/hdjl/hygq/content/post_5009284.html</a></li>
+    <li>黑龙江省人民政府办公厅关于印发《黑龙江省支持数据产业高质量发展若干政策措施》的通知（黑政办发〔2026〕28 号，黑龙江省人民政府）：<a href="https://www.hlj.gov.cn/hlj/c108381/202612/c00_32007856.shtml" target="_blank" rel="noopener">hlj.gov.cn/hlj/c108381/202612/c00_32007856.shtml</a></li>
+    <li>昆明市人民政府办公室关于印发昆明市支持人工智能 OPC 创新创业发展若干措施的通知（昆政办〔2026〕47 号，昆明市人民政府）：<a href="https://www.km.gov.cn/c/2026-12-25/5136365.shtml" target="_blank" rel="noopener">km.gov.cn/c/2026-12-25/5136365.shtml</a></li>
+    <li>北京市政务服务和数据管理局关于组织开展 2026 北京市智慧城市场景创新需求清单（第七批）揭榜工作的通知（北京市政务服务和数据管理局）：<a href="https://zwfwj.beijing.gov.cn/zwgk/2024zcwj/202612/t20261224_5015404.html" target="_blank" rel="noopener">zwfwj.beijing.gov.cn/zwgk/2024zcwj/202612/t20261224_5015404.html</a></li>
+    <li>全国工业和信息化工作会议部署 2027 年任务（2026 年 12 月 25—26 日，工业和信息化部）：<a href="https://wap.miit.gov.cn/xwfb/bldhd/art/2026/art_1743ee71b5ad410f94f4322bb7f7f4eb.html" target="_blank" rel="noopener">wap.miit.gov.cn/xwfb/bldhd/art/2026/art_1743ee71b5ad410f94f4322bb7f7f4eb.html</a></li>
+    <li>2027 年全国数据工作会议在京召开（2026 年 12 月 25 日召开，国家发展和改革委员会）：<a href="https://www.ndrc.gov.cn/fzggw/wld/llh/zyhd/202612/t20261226_1410826.html" target="_blank" rel="noopener">ndrc.gov.cn/fzggw/wld/llh/zyhd/202612/t20261226_1410826.html</a></li>
+    <li>南京市 2026—2027 年词元券（第一批）兑付：《南京日报》2026 年 12 月 26 日报道（记者徐宁）</li>
+    <li>《中华人民共和国人工智能法（草案）》提请全国人大常委会会议初次审议（2026 年 12 月 28 日，新华网）：<a href="https://www.news.cn/20261228/f895464153e04f6c82c9b9446caace8a/c.html" target="_blank" rel="noopener">news.cn/20261228/f895464153e04f6c82c9b9446caace8a/c.html</a></li>
+    <li>辽宁省「人工智能+」信息通信业高质量发展实施方案（2026—2028年）（2026 年 12 月 28 日，工业和信息化部）：<a href="https://www.miit.gov.cn/xwfb/gxdt/dfdt/art/2026/art_e22483b253ea4d4bb483eddc940c45ec.html" target="_blank" rel="noopener">miit.gov.cn/xwfb/gxdt/dfdt/art/2026/art_e22483b253ea4d4bb483eddc940c45ec.html</a></li>
+    <li>上海市人民政府办公厅印发《上海市关于深入推进“模塑申城”加快智能经济发展的实施方案》的通知（沪府办发〔2026〕31号，2026 年 12 月 29 日发布，上海市人民政府）：<a href="https://www.shanghai.gov.cn/zhengce/detail?businessId=05b8f85283d14f2388db7a39b6034ad9&amp;siteId=0001" target="_blank" rel="noopener">shanghai.gov.cn/zhengce/detail?businessId=05b8f85283d14f2388db7a39b6034ad9&amp;siteId=0001</a></li>
+  </ul>
+  <div class="footer">本页为静态分享版，内容整理于 2026 年 12 月 30 日，政策数字与文号均以官方原文为准；政策解读与机会评级为基于文件的研判，不构成申报承诺；申报条件与期限以官方原文为准。后续政策更新以工信部及各省工信主管部门发布为准。</div>
+</section>
+</div>
+
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.filters button[data-filter]');
+  var items = document.querySelectorAll('.policy-item');
+  var count = document.getElementById('filter-count');
+  function apply(f){
+    var shown = 0;
+    items.forEach(function(el){
+      var tags = (el.getAttribute('data-tags') || '').split(' ');
+      var hit = (f === 'all') || tags.indexOf(f) !== -1;
+      el.classList.toggle('is-hidden', !hit);
+      if (hit) shown++;
+    });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter') === f ? 'true' : 'false'); });
+    if (count) count.textContent = '显示 ' + shown + ' / ' + items.length + ' 条';
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ apply(b.getAttribute('data-filter')); }); });
+  apply('all');
+})();
+</script>
+</body>
+</html>
